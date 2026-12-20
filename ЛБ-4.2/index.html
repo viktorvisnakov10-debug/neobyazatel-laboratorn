@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебный чат · Виктор Вишняков</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="htmx.min.js"></script><script defer src="chat.js"></script>
+</head>
+<body >
+<main>
+<small>ВИКТОР ВИШНЯКОВ / БРПО-262</small>
+<h1>Учебный чат</h1>
+<form class="row" hx-get="/search" hx-target="#results">
+<input aria-label="Поиск по чату" placeholder="Поиск по чату" name="query" type="search">
+<button>Найти</button></form>
+<div id="results" aria-live="polite"></div>
+<p><button hx-get="/history" hx-target="#messages" hx-swap="afterbegin" hx-indicator="#wait" hx-disabled-elt="this" hx-on::after-request="if(event.detail.successful)this.hidden=true">Загрузить историю</button>
+<span class="htmx-indicator" id="wait">Загрузка истории…</span></p>
+<div id="messages" aria-live="polite"><article><b>Виктор</b><p>Сегодня проверяем чат на htmx.</p></article></div>
+<form hx-post="/send" hx-target="#messages" hx-swap="beforeend" hx-indicator="#sending" hx-disabled-elt="button" hx-on::after-request="if(event.detail.successful)this.reset()">
+<label>Новое сообщение<input name="text" required pattern=".*\S.*" maxlength="500" placeholder="Введите сообщение"></label>
+<button>Отправить</button> <span class="htmx-indicator" id="sending">Отправка…</span>
+</form><p id="error" role="alert"></p></main>
+</body>
+</html>
